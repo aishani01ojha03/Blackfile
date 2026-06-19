@@ -1,0 +1,28 @@
+.ge-root {
+  position: fixed; inset: 0; z-index: 500;
+  /* KEY: overflow-y auto makes it scrollable */
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 52px 28px 60px; gap: 24px; text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+.ge-grain { position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); background-size: 256px; pointer-events: none; z-index: 2; animation: grain 0.6s steps(1) infinite; opacity: 0.25; }
+.ge-scanlines { position: fixed; inset: 0; background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.05) 3px,rgba(0,0,0,0.05) 6px); pointer-events: none; z-index: 3; }
+.ge-content { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; max-width: 640px; }
+.ge-label { font-family: 'VT323',monospace; font-size: 14px; letter-spacing: 4px; text-transform: uppercase; opacity: 0; transition: opacity 1.5s; }
+.ge-label.visible { opacity: 1; }
+.ge-title { font-family: 'Creepster',cursive; font-size: clamp(28px,6vw,52px); letter-spacing: 3px; opacity: 0; transform: translateY(12px); transition: opacity 1.5s, transform 1.5s; line-height: 1.2; }
+.ge-title.visible { opacity: 1; transform: translateY(0); }
+.ge-body { text-align: left; width: 100%; max-width: 560px; animation: fadeInUp 0.8s ease; background: rgba(0,0,0,0.4); border: 1px solid #2a2a44; padding: 22px 24px; }
+.ge-closing { font-family: 'Crimson Text',serif; font-style: italic; font-size: 18px; color: #8888cc; max-width: 480px; line-height: 1.95; padding-top: 16px; animation: fadeIn 0.8s ease; }
+.ge-stats { width: 100%; max-width: 400px; background: rgba(0,0,0,0.5); border: 1px solid #1a1a2a; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; animation: fadeIn 0.6s ease; }
+.ge-stat-row { display: flex; justify-content: space-between; font-family: 'VT323',monospace; font-size: 15px; color: #6666aa; letter-spacing: 1px; padding: 4px 0; border-bottom: 1px solid #0f0f1a; }
+.ge-stat-row span:last-child { color: #9999cc; text-align: right; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ge-restart { background: transparent; border: 1px solid; padding: 16px 40px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: background 0.2s; animation: fadeInUp 0.5s ease; }
+.ge-restart:hover { background: rgba(255,255,255,0.03); }
+.ge-restart-inner { font-family: 'Special Elite',monospace; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
+.ge-restart-sub { font-family: 'Crimson Text',serif; font-style: italic; font-size: 13px; color: #555588; }
+.ge-count-wrap { display: flex; align-items: center; gap: 12px; animation: fadeIn 0.6s ease; }
+.ge-count { font-family: 'VT323',monospace; font-size: 28px; animation: float 3s ease-in-out infinite; }
+.ge-count-label { font-family: 'Special Elite',monospace; font-size: 12px; color: #555588; letter-spacing: 2px; }
+.ge-secret-note { font-family: 'Crimson Text',serif; font-style: italic; font-size: 16px; color: #8888cc; line-height: 1.95; text-align: center; animation: fadeIn 1s ease; border: 1px solid #2a2a55; padding: 16px 22px; max-width: 400px; }

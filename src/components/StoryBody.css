@@ -1,0 +1,452 @@
+/* StoryBody.css — ALL TEXT VISIBLE */
+
+.sb-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── PARAGRAPH ─────────────────────────────────────── */
+.sb-para {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #d4a8a8;
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ── QUOTE ─────────────────────────────────────────── */
+.sb-quote {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #e8c0b0;
+  border-left: 3px solid #8a0018;
+  padding: 8px 0 8px 16px;
+  margin: 6px 0;
+  line-height: 1.85;
+  background: #0d0004;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-quote-mark {
+  font-size: 20px;
+  color: #cc0018;
+  user-select: none;
+}
+
+.sb-quote-text { margin: 0 4px; }
+
+/* ── EMPHASIS ──────────────────────────────────────── */
+.sb-emphasis {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff4444;
+  line-height: 1.75;
+  padding: 4px 0;
+  text-shadow: 0 0 12px #88001855;
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ── NOTE / PAPER ──────────────────────────────────── */
+.sb-note {
+  position: relative;
+  background: #150800;
+  border: 1px solid #5a2800;
+  padding: 18px 20px;
+  margin: 8px 0;
+  font-family: 'Special Elite', monospace;
+  font-size: 14px;
+  color: #f0a050;
+  line-height: 2.1;
+  letter-spacing: 0.5px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.sb-note-line { line-height: 2.1; }
+
+.sb-note-corner-tl,
+.sb-note-corner-tr,
+.sb-note-corner-bl,
+.sb-note-corner-br {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: #8a4400;
+  border-style: solid;
+}
+.sb-note-corner-tl { top: 4px; left: 4px;   border-width: 1px 0 0 1px; }
+.sb-note-corner-tr { top: 4px; right: 4px;  border-width: 1px 1px 0 0; }
+.sb-note-corner-bl { bottom: 4px; left: 4px;  border-width: 0 0 1px 1px; }
+.sb-note-corner-br { bottom: 4px; right: 4px; border-width: 0 1px 1px 0; }
+
+/* ── SPEAKER / PA ──────────────────────────────────── */
+.sb-speaker {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #05050f;
+  border: 1px solid #3030aa;
+  padding: 12px 16px;
+  margin: 6px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-speaker-icon {
+  font-size: 16px;
+  color: #7070ee;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sb-speaker-text {
+  font-family: 'VT323', monospace;
+  font-size: 17px;
+  color: #aaaaee;
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+/* ── TEXT MESSAGE ──────────────────────────────────── */
+.sb-message {
+  background: #0a0410;
+  border: 1px solid #401050;
+  padding: 14px 16px;
+  margin: 6px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-message-from {
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: #aa60cc;
+  letter-spacing: 2px;
+  margin-bottom: 3px;
+}
+
+.sb-message-from strong { color: #dd88ff; }
+
+.sb-message-time {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: #664488;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.sb-message-body {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #cc99dd;
+  line-height: 1.85;
+}
+
+/* ── DATA ROWS ─────────────────────────────────────── */
+.sb-data {
+  background: #050510;
+  border: 1px solid #202055;
+  padding: 12px 16px;
+  margin: 6px 0;
+  font-family: 'VT323', monospace;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid #101030;
+  font-size: 15px;
+}
+
+.sb-data-key { color: #6666aa; }
+.sb-data-val { color: #ff4444; font-family: 'VT323', monospace; }
+
+/* ── PATIENT FILE CARD ─────────────────────────────── */
+.sb-file-card {
+  background: #0c0005;
+  border: 1px solid #5a0018;
+  padding: 14px 18px;
+  margin: 6px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-file-card-header {
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: #aa0030;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #3a0010;
+}
+
+.sb-file-row {
+  display: flex;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 15px;
+  border-bottom: 1px solid #1a0008;
+}
+
+.sb-file-key {
+  font-family: 'VT323', monospace;
+  color: #aa5050;
+  min-width: 130px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.sb-file-val {
+  font-family: 'Crimson Text', serif;
+  color: #dd9090;
+  font-size: 15px;
+}
+
+.sb-file-diagnosis {
+  color: #ff4444;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 0 8px #88001855;
+}
+
+/* ── FILE LOG ──────────────────────────────────────── */
+.sb-file-log {
+  background: #080400;
+  border: 1px solid #3a2000;
+  padding: 14px 16px;
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-log-entry {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #aa8050;
+  line-height: 1.7;
+  padding: 3px 0;
+  border-bottom: 1px solid #1a0e00;
+  letter-spacing: 0.5px;
+}
+
+.sb-log-disturbing {
+  color: #ff6030;
+  background: #120500;
+  padding: 4px 8px;
+  border-color: #5a2000;
+  font-size: 15px;
+}
+
+/* ── FILE PAGES ────────────────────────────────────── */
+.sb-file-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-file-page {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+  padding: 6px 0;
+  border-bottom: 1px solid #1a0008;
+}
+
+.sb-file-page-num {
+  font-family: 'VT323', monospace;
+  color: #aa3030;
+  font-size: 14px;
+  flex-shrink: 0;
+  min-width: 80px;
+}
+
+.sb-file-page-text {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-style: italic;
+  color: #cc9090;
+  line-height: 1.75;
+}
+
+/* ── VOICE BLOCK (walls speaking) ──────────────────── */
+.sb-voice {
+  background: #0c0002;
+  border-left: 4px solid #aa0018;
+  padding: 14px 18px;
+  margin: 8px 0;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.sb-voice-line {
+  font-family: 'Special Elite', monospace;
+  font-size: 15px;
+  color: #ff5555;
+  letter-spacing: 2px;
+  line-height: 2.1;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px #88001844;
+}
+
+/* ── SIGN ──────────────────────────────────────────── */
+.sb-sign {
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 17px;
+  color: #cc2020;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  border: 1px solid #5a0010;
+  padding: 14px;
+  margin: 8px 0;
+  background: #0a0002;
+  text-shadow: 0 0 10px #88001844;
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ── TAG ───────────────────────────────────────────── */
+.sb-tag-display {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-tag-inner {
+  background: #d4c898;
+  border: 1px solid #a8a060;
+  padding: 10px 24px;
+  text-align: center;
+}
+
+.sb-tag-label {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: #5a4820;
+  letter-spacing: 3px;
+}
+
+.sb-tag-value {
+  font-family: 'Special Elite', monospace;
+  font-size: 18px;
+  color: #cc0018;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+/* ── PAINTINGS ─────────────────────────────────────── */
+.sb-paintings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-painting-row {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+  padding: 5px 0;
+  border-bottom: 1px solid #1a0008;
+}
+
+.sb-painting-floor {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #cc4040;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.sb-painting-desc {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-style: italic;
+  color: #cc9090;
+  line-height: 1.7;
+}
+
+/* ── CCTV MONITORS ─────────────────────────────────── */
+.sb-monitors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-monitor {
+  background: #040005;
+  border: 1px solid #1a0020;
+  padding: 8px;
+}
+
+.sb-monitor-live {
+  border-color: #880020;
+  background: #080002;
+}
+
+.sb-monitor-label {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: #6633aa;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #1a0015;
+}
+
+.sb-monitor-live .sb-monitor-label { color: #cc2040; }
+
+.sb-monitor-screen {
+  min-height: 44px;
+  background: #020002;
+  padding: 5px 8px;
+}
+
+.sb-monitor-desc {
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: #885566;
+  line-height: 1.6;
+}
+
+.sb-monitor-live .sb-monitor-desc { color: #cc4455; }
+
+/* ── ELEVATOR PANEL ────────────────────────────────── */
+.sb-elevator-panel {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 10px 0;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.sb-elevator-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0008;
+  border: 1px solid #440022;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #aa5566;
+  border-radius: 4px;
+}
+
+.sb-elevator-13 {
+  border-color: #cc0018;
+  color: #ff3333;
+  background: #140005;
+  text-shadow: 0 0 8px #cc001888;
+  animation: pulse-red 2s ease-in-out infinite;
+}

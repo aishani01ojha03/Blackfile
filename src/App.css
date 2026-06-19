@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Crimson+Text:ital,wght@0,400;1,400&family=VT323&family=Creepster&display=swap');
+
+:root {
+  --font-body: 'Crimson Text', Georgia, serif;
+  --font-ui: 'Special Elite', monospace;
+  --font-dread: 'Creepster', cursive;
+  --font-mono: 'VT323', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #000; }
+body { background: #000; color: #d4a8a8; font-family: 'Crimson Text', Georgia, serif; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #050002; }
+::-webkit-scrollbar-thumb { background: #5a0015; border-radius: 2px; }
+::selection { background: #5a0015; color: #ffcccc; }
+
+@keyframes flicker { 0%,19%,21%,23%,25%,54%,56%,100%{opacity:1} 20%,24%,55%{opacity:.2} 22%{opacity:.5} }
+@keyframes flicker-slow { 0%,94%,96%,100%{opacity:1} 95%{opacity:.3} }
+@keyframes flicker-fast { 0%,89%,91%,93%,95%,100%{opacity:1} 90%,92%,94%{opacity:0} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideInLeft { from{opacity:0;transform:translateX(-12px)} to{opacity:1;transform:translateX(0)} }
+@keyframes pulse-red { 0%,100%{box-shadow:0 0 6px #3a001088} 50%{box-shadow:0 0 18px #8a001888} }
+@keyframes pulse-glow { 0%,100%{text-shadow:0 0 8px #8a001844} 50%{text-shadow:0 0 24px #cc001866} }
+@keyframes scanline { 0%{transform:translateY(-100%)} 100%{transform:translateY(100vh)} }
+@keyframes grain { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-1px,1px)} 75%{transform:translate(1px,-1px)} }
+@keyframes death-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.7;transform:scale(1.02)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }

@@ -1,0 +1,32 @@
+.death-root {
+  position: fixed; inset: 0; background: #000; z-index: 500;
+  /* Scrollable internally */
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 48px 24px; gap: 22px; text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+.death-flash { position: fixed; inset: 0; background: #cc0010; pointer-events: none; z-index: 1; animation: death-flash-a 0.5s ease forwards; }
+@keyframes death-flash-a { 0%{opacity:.7} 100%{opacity:0} }
+.death-noise { position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 2; animation: grain 0.3s steps(1) infinite; opacity: 0.6; }
+.death-scanlines { position: fixed; inset: 0; background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 6px); pointer-events: none; z-index: 3; }
+.death-content { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; max-width: 620px; padding-bottom: 40px; }
+.death-label { font-family: 'VT323',monospace; font-size: 14px; color: #cc4444; letter-spacing: 3px; text-transform: uppercase; opacity: 0; transform: translateY(-8px); transition: opacity 0.8s, transform 0.8s; }
+.death-label.visible { opacity: 1; transform: translateY(0); }
+.death-title { font-family: 'Creepster',cursive; font-size: clamp(44px,10vw,76px); color: #ff2222; letter-spacing: 4px; text-shadow: 0 0 30px #aa001688; opacity: 0; transform: scale(0.92); transition: opacity 1s, transform 1s; animation: death-pulse 3s ease-in-out infinite; line-height: 1.1; }
+.death-title.visible { opacity: 1; transform: scale(1); }
+.death-body { text-align: left; width: 100%; max-width: 520px; background: #080002; border: 1px solid #440010; padding: 22px; animation: fadeInUp 0.6s ease; }
+.death-message { font-family: 'Crimson Text',serif; font-style: italic; font-size: 18px; color: #cc8888; max-width: 460px; line-height: 1.85; opacity: 0; transition: opacity 1s 0.2s; }
+.death-message.visible { opacity: 1; }
+.death-stats { width: 100%; max-width: 360px; border: 1px solid #440010; background: #080002; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; animation: fadeIn 0.6s ease; }
+.death-stat { display: flex; justify-content: space-between; font-family: 'VT323',monospace; font-size: 15px; color: #aa5555; letter-spacing: 1px; padding: 4px 0; border-bottom: 1px solid #200008; }
+.death-stat span:last-child { color: #ee7777; }
+.death-actions { margin-top: 10px; }
+.death-restart-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: #0a0003; border: 1px solid #880020; padding: 16px 40px; cursor: pointer; animation: fadeInUp 0.5s ease, pulse-red 3s ease-in-out infinite; transition: background 0.2s; }
+.death-restart-btn:hover { background: #150005; border-color: #cc0018; }
+.death-restart-inner { font-family: 'Special Elite',monospace; font-size: 16px; color: #ff4444; letter-spacing: 4px; text-transform: uppercase; }
+.death-restart-sub { font-family: 'Crimson Text',serif; font-style: italic; font-size: 13px; color: #884444; }
+.death-missing { display: flex; align-items: center; gap: 12px; margin-top: 8px; animation: fadeIn 0.5s ease; }
+.death-missing-num { font-family: 'VT323',monospace; font-size: 26px; color: #ff2222; text-shadow: 0 0 10px #aa001888; animation: flicker 2s infinite; }
+.death-count-anim { animation: flicker 1.5s infinite, death-pulse 2s ease-in-out infinite; }
+.death-missing-label { font-family: 'Special Elite',monospace; font-size: 12px; color: #884444; letter-spacing: 2px; }

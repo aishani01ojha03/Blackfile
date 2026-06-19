@@ -1,0 +1,42 @@
+.title-root {
+  min-height: 100vh; background: #000;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.title-bg-wrap { position: absolute; inset: 0; opacity: 0.6; pointer-events: none; }
+.title-grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); background-size: 256px; pointer-events: none; z-index: 3; animation: grain 0.4s steps(1) infinite; opacity: 0.4; }
+.title-scanline { position: absolute; inset: 0; background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px); pointer-events: none; z-index: 3; }
+.title-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,0.82) 100%); pointer-events: none; z-index: 2; }
+.title-content { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 44px 24px; max-width: 720px; width: 100%; text-align: center; }
+.title-found { font-family: 'VT323',monospace; font-size: 13px; color: #884444; letter-spacing: 2px; opacity: 0; transition: opacity 1.2s; }
+.title-found.visible { opacity: 1; }
+.title-main { opacity: 0; transition: opacity 1.5s; line-height: 1; }
+.title-main.visible { opacity: 1; }
+.title-the { font-family: 'Special Elite',monospace; font-size: clamp(14px,3vw,22px); color: #cc4444; letter-spacing: 10px; text-transform: uppercase; margin-bottom: 4px; }
+.title-black { font-family: 'Creepster',cursive; font-size: clamp(68px,15vw,140px); color: #ff2222; letter-spacing: 6px; text-shadow: 0 0 40px #cc001866; animation: pulse-glow 4s ease-in-out infinite; line-height: 0.9; }
+.title-file { font-family: 'Creepster',cursive; font-size: clamp(36px,8vw,72px); color: #cc2222; letter-spacing: 14px; animation: flicker-slow 6s infinite; }
+.title-subtitle { font-family: 'Special Elite',monospace; font-size: 14px; color: #cc6666; letter-spacing: 4px; text-transform: uppercase; opacity: 0; transition: opacity 1.2s 0.3s; }
+.title-subtitle.visible { opacity: 1; }
+.title-warning-wrap { display: flex; flex-direction: column; gap: 5px; opacity: 0; transition: opacity 1.2s; }
+.title-warning-wrap.visible { opacity: 1; }
+.title-warning-label { font-family: 'VT323',monospace; font-size: 14px; color: #886666; letter-spacing: 3px; }
+.title-warning-text { font-family: 'Special Elite',monospace; font-size: clamp(13px,2.5vw,17px); color: #ff8844; letter-spacing: 3px; animation: fadeIn 0.4s ease; }
+.title-rules { opacity: 0; transition: opacity 1.2s; display: flex; flex-direction: column; gap: 5px; }
+.title-rules.visible { opacity: 1; }
+.title-rule { font-family: 'Crimson Text',serif; font-style: italic; font-size: 15px; color: #cc8888; line-height: 1.65; }
+.title-start { display: flex; flex-direction: column; align-items: center; gap: 5px; background: transparent; border: 1px solid #880020; padding: 16px 44px; cursor: pointer; animation: fadeInUp 0.8s ease, pulse-red 3s ease-in-out infinite; transition: background 0.3s; margin-top: 8px; }
+.title-start:hover { background: #150005; border-color: #ff0030; }
+.title-start-inner { font-family: 'Special Elite',monospace; font-size: clamp(13px,2.5vw,17px); color: #ee2222; letter-spacing: 4px; text-transform: uppercase; }
+.title-start-note { font-family: 'Crimson Text',serif; font-style: italic; font-size: 13px; color: #886666; }
+.title-footer { display: flex; align-items: center; gap: 12px; opacity: 0; transition: opacity 1.2s; }
+.title-footer.visible { opacity: 1; }
+.title-footer-num { font-family: 'VT323',monospace; font-size: 24px; color: #ff2222; text-shadow: 0 0 10px #aa001888; }
+.title-footer-label { font-family: 'Special Elite',monospace; font-size: 12px; color: #886666; letter-spacing: 2px; text-transform: uppercase; }
+.flicker-slow { animation: flicker-slow 5s infinite; }
+.flicker-fast { animation: flicker-fast 2s infinite; }
+@media (max-width: 480px) {
+  .title-black { font-size: clamp(58px,18vw,90px); }
+  .title-file { font-size: clamp(28px,9vw,52px); letter-spacing: 8px; }
+  .title-content { gap: 14px; padding: 32px 18px 28px; }
+  .title-start { padding: 16px 28px; }
+}

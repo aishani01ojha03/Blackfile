@@ -1,0 +1,101 @@
+/* GameScreen — scroll works by default, we don't fight it */
+
+.gs-root {
+  background: #060002;
+  min-height: 100vh;
+}
+.gs-root.gs-transitioning { opacity: 0.5; transition: opacity 0.2s; }
+
+.gs-grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 256px; animation: grain 0.5s steps(1) infinite;
+}
+.gs-scanline-bar {
+  position: fixed; width: 100%; height: 2px; background: rgba(0,0,0,0.08);
+  pointer-events: none; z-index: 49; animation: scanline 8s linear infinite;
+}
+
+/* HEADER */
+.gs-header {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 22px; background: #0a0003;
+  border-bottom: 1px solid #3a0010; gap: 12px; min-height: 46px;
+}
+.gs-header-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.gs-header-logo { font-family: 'Creepster',cursive; font-size: 20px; color: #cc0018; letter-spacing: 2px; flex-shrink: 0; text-shadow: 0 0 8px #88001888; animation: flicker-slow 6s infinite; }
+.gs-header-divider { color: #660018; flex-shrink: 0; }
+.gs-header-scene { font-family: 'Special Elite',monospace; font-size: 11px; color: #aa5555; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs-header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.gs-progress-wrap { display: flex; align-items: center; gap: 6px; }
+.gs-progress-label { font-family: 'VT323',monospace; font-size: 13px; color: #884444; letter-spacing: 2px; }
+.gs-progress-track { width: 70px; height: 4px; background: #1a0008; border: 1px solid #440010; border-radius: 2px; overflow: hidden; }
+.gs-progress-fill { height: 100%; background: #cc0018; transition: width 0.8s ease; }
+.gs-mute-btn { background: transparent; border: none; cursor: pointer; font-size: 18px; padding: 4px; opacity: 0.75; }
+.gs-mute-btn:hover { opacity: 1; }
+
+/* FAKE NAME MODAL */
+.gs-fakename-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
+.gs-fakename-modal { background: #100005; border: 1px solid #aa0030; padding: 32px 36px; max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.gs-fakename-title { font-family: 'Special Elite',monospace; font-size: 18px; color: #ff3333; letter-spacing: 3px; }
+.gs-fakename-sub { font-family: 'Crimson Text',serif; font-style: italic; font-size: 15px; color: #cc8888; line-height: 1.65; }
+.gs-fakename-input { background: #0a0003; border: 1px solid #660018; padding: 12px 16px; font-family: 'Special Elite',monospace; font-size: 16px; color: #ffcccc; outline: none; text-align: center; letter-spacing: 2px; width: 100%; -webkit-appearance: none; border-radius: 0; }
+.gs-fakename-input:focus { border-color: #cc0018; }
+.gs-fakename-input::placeholder { color: #550018; }
+.gs-fakename-btn { background: #100005; border: 1px solid #880020; color: #ff4444; font-family: 'Special Elite',monospace; font-size: 14px; letter-spacing: 2px; padding: 12px; cursor: pointer; }
+.gs-fakename-btn:hover { background: #1e0008; }
+
+/* LAYOUT — side by side, left grows with content */
+.gs-body { width: 100%; }
+.gs-layout { display: flex; flex-direction: row; align-items: flex-start; width: 100%; }
+
+/* LEFT */
+.gs-left { flex: 1; min-width: 0; background: #070002; border-right: 1px solid #3a0010; }
+.gs-scene-img-wrap { position: relative; width: 100%; height: 280px; background: #0a0003; overflow: hidden; }
+.gs-scene-svg { width: 100%; height: 100%; display: block; }
+.gs-scene-svg svg { width: 100%; height: 100%; display: block; }
+.gs-scene-img-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 100%); pointer-events: none; }
+.gs-scene-img-label { position: absolute; bottom: 8px; left: 14px; font-family: 'VT323',monospace; font-size: 13px; color: #884444; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 6px #000; }
+.gs-story-box { padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 13px; background: #070002; animation: fadeIn 0.4s ease; }
+.gs-interaction-num { font-family: 'VT323',monospace; font-size: 14px; color: #884444; letter-spacing: 3px; text-transform: uppercase; }
+.gs-scene-title { font-family: 'Creepster',cursive; font-size: 30px; color: #ff3333; letter-spacing: 1px; text-shadow: 0 0 12px #88001866; line-height: 1.2; animation: fadeInDown 0.4s ease; }
+.gs-scene-note { margin-top: 4px; font-family: 'Crimson Text',serif; font-style: italic; font-size: 14px; color: #aa7070; border-left: 3px solid #5a0010; padding-left: 12px; line-height: 1.7; }
+
+/* RIGHT — sticky only on big screens */
+.gs-right { width: 340px; flex-shrink: 0; padding: 24px 20px 40px; background: #060002; position: sticky; top: 46px; align-self: flex-start; }
+.gs-choices-header { font-family: 'VT323',monospace; font-size: 15px; color: #884444; letter-spacing: 3px; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid #2a0008; margin-bottom: 10px; }
+.gs-choices-list { display: flex; flex-direction: column; gap: 9px; }
+.gs-choice-btn { display: flex; align-items: flex-start; gap: 11px; background: #0a0004; border: 1px solid #3a0010; padding: 13px 15px; cursor: pointer; text-align: left; width: 100%; min-height: 52px; transition: background 0.2s, border-color 0.2s, transform 0.1s; animation: slideInLeft 0.3s ease both; -webkit-tap-highlight-color: transparent; }
+.gs-choice-btn:nth-child(1){animation-delay:.05s} .gs-choice-btn:nth-child(2){animation-delay:.10s} .gs-choice-btn:nth-child(3){animation-delay:.15s} .gs-choice-btn:nth-child(4){animation-delay:.20s}
+.gs-choice-btn:hover:not(.gs-choice-locked) { background: #160006; border-color: #880020; transform: translateX(3px); }
+.gs-choice-btn:active:not(.gs-choice-locked) { transform: translateX(1px) scale(0.99); }
+.gs-choice-locked { opacity: 0.38; cursor: not-allowed; }
+.gs-choice-letter { font-family: 'Creepster',cursive; font-size: 22px; color: #cc0018; min-width: 24px; line-height: 1.1; flex-shrink: 0; }
+.gs-choice-body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.gs-choice-text { font-family: 'Special Elite',monospace; font-size: 14px; color: #cc9090; line-height: 1.5; }
+.gs-choice-btn:hover:not(.gs-choice-locked) .gs-choice-text { color: #ffbbbb; }
+.gs-choice-tag { font-family: 'VT323',monospace; font-size: 13px; color: #ee8844; background: #150800; border: 1px solid #663300; border-radius: 3px; padding: 1px 7px; align-self: flex-start; }
+.gs-choice-locked-label { font-family: 'VT323',monospace; font-size: 12px; color: #664444; letter-spacing: 1px; align-self: flex-end; flex-shrink: 0; }
+.gs-hint-wrap { margin-top: 8px; }
+.gs-hint-toggle { background: transparent; border: none; font-family: 'VT323',monospace; font-size: 13px; color: #884444; cursor: pointer; letter-spacing: 1px; padding: 0; }
+.gs-hint-toggle:hover { color: #cc6666; }
+.gs-hint-text { margin-top: 8px; font-family: 'Crimson Text',serif; font-style: italic; font-size: 14px; color: #bb8888; line-height: 1.7; border-left: 2px solid #5a0010; padding-left: 10px; animation: fadeIn 0.3s ease; }
+.gs-fakename-display { margin-top: 16px; padding-top: 14px; border-top: 1px solid #2a0008; display: flex; flex-direction: column; gap: 4px; }
+.gs-fakename-display-label { font-family: 'VT323',monospace; font-size: 12px; color: #884444; letter-spacing: 2px; }
+.gs-fakename-display-val { font-family: 'Special Elite',monospace; font-size: 16px; color: #ee9966; letter-spacing: 2px; }
+
+/* TABLET */
+@media (max-width: 900px) {
+  .gs-layout { flex-direction: column; }
+  .gs-right { width: 100%; position: static; padding: 20px 18px 28px; }
+  .gs-scene-img-wrap { height: 230px; }
+}
+/* PHONE */
+@media (max-width: 600px) {
+  .gs-progress-wrap { display: none; }
+  .gs-scene-img-wrap { height: 190px; }
+  .gs-story-box { padding: 16px 16px 22px; gap: 10px; }
+  .gs-scene-title { font-size: 24px; }
+  .gs-right { padding: 16px 16px 24px; }
+}
